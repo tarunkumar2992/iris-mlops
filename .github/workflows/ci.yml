@@ -1,0 +1,41 @@
+# Workflow name shown in GitHub Actions tab
+name: Iris CI
+
+# Trigger workflow whenever code is pushed to main branch
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  # Job name
+  test:
+
+    # GitHub creates a temporary Ubuntu Virtual Machine
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Step 1:
+      # Download repository code from GitHub into the VM
+      - uses: actions/checkout@v4
+
+      # Step 2:
+      # Install Python 3.11 on the VM
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Step 3:
+      # Install all required Python packages
+      # Same as running:
+      # pip install -r requirements.txt
+      - run: pip install -r requirements.txt
+
+      # Step 4:
+      # Execute model training script
+      # This trains the Random Forest model,
+      # logs metrics to MLflow,
+      # and saves model.pkl
+      - run: python app/train.py
