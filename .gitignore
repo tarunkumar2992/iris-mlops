@@ -1,0 +1,19 @@
+# Virtual environments
+qml/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
