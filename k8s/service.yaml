@@ -1,0 +1,36 @@
+# Kubernetes Service API version
+apiVersion: v1
+
+# Resource type = Service
+kind: Service
+
+# Service metadata
+metadata:
+  # Name of the service
+  name: iris-service
+
+spec:
+
+  # Connect this service to pods having:
+  # labels:
+  #   app: iris-api
+  selector:
+    app: iris-api
+
+  ports:
+
+    # Service port (inside Kubernetes)
+    - port: 80
+
+      # Forward traffic to FastAPI container
+      # FastAPI runs on port 8000
+      targetPort: 8000
+
+      # Optional fixed NodePort
+      # Remove this line if you want Kubernetes
+      # to assign one automatically
+      nodePort: 30080
+
+  # NodePort is best for local Kubernetes
+  # (Docker Desktop, Minikube, Kind)
+  type: NodePort

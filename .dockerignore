@@ -1,0 +1,7 @@
+qml
+.git
+mlruns
+mlartifacts
+mlflow.db
+__pycache__
+.vscode

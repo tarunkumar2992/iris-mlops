@@ -1,7 +1,5 @@
-# Workflow name shown in GitHub Actions tab
-name: Iris CI
+name: Iris CI/CD
 
-# Trigger workflow whenever code is pushed to main branch
 on:
   push:
     branches:
@@ -9,33 +7,59 @@ on:
 
 jobs:
 
-  # Job name
-  test:
+  build-and-push:
 
-    # GitHub creates a temporary Ubuntu Virtual Machine
     runs-on: ubuntu-latest
 
     steps:
 
-      # Step 1:
-      # Download repository code from GitHub into the VM
-      - uses: actions/checkout@v4
+    # ==========================================
+    # Checkout Repository
+    # ==========================================
+    - name: Checkout Code
+      uses: actions/checkout@v4
 
-      # Step 2:
-      # Install Python 3.11 on the VM
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
+    # ==========================================
+    # Setup Python
+    # ==========================================
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
 
-      # Step 3:
-      # Install all required Python packages
-      # Same as running:
-      # pip install -r requirements.txt
-      - run: pip install -r requirements.txt
+    # ==========================================
+    # Install Dependencies
+    # ==========================================
+    - name: Install Requirements
+      run: |
+        pip install -r requirements.txt
 
-      # Step 4:
-      # Execute model training script
-      # This trains the Random Forest model,
-      # logs metrics to MLflow,
-      # and saves model.pkl
-      - run: python app/train.py
+    # ==========================================
+    # Verify Training Script
+    # ==========================================
+    - name: Train Model
+      run: |
+        python app/train.py
+
+    # ==========================================
+    # Login Docker Hub
+    # ==========================================
+    - name: Docker Login
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+
+    # ==========================================
+    # Build Docker Image
+    # ==========================================
+    - name: Build Docker Image
+      run: |
+        docker build -t tarunkumar2992/iris-api:latest .
+
+    # ==========================================
+    # Push Docker Image
+    # ==========================================
+    - name: Push Docker Image
+      run: |
+        docker push tarunkumar2992/iris-api:latest

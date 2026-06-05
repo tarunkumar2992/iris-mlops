@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: iris-api
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: iris-api
+
+  template:
+
+    metadata:
+      labels:
+        app: iris-api
+
+    spec:
+
+      containers:
+      - name: iris-api
+
+        image: tarunkumar2992/iris-api:latest
+
+        ports:
+        - containerPort: 8000
+
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 15
+          periodSeconds: 20
